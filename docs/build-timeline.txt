@@ -1,0 +1,12 @@
+00:00  human    start   Timer starts. Rules: ChatGPT (Codex) writes all the code, Claude only reviews and tests, $0 in API s
+00:00  human    prompt  Build "Habit Tracker", a habit tracking app that installs on a phone like a real app (a Progressive 
+08:44  chatgpt  output  Codex finished round 1: index.html app.js styles.css sw.js manifest.webmanifest icons/ README.md LIC
+08:44  claude   review  Claude starts reviewing round 1 (read-only)
+11:24  claude   test    Claude tests round 1 in real Chromium (phone size, served under /habit-tracker/): 9/11 pass. Midnigh
+11:24  claude   review  Code review of Habit Tracker (round 1) by Claude. I tested it in real Chromium on a phone-sized scre
+14:40  chatgpt  fix     Codex finished round 2 fixes (unreadable data kept, network-first service worker, heading focus, hab
+15:46  claude   test    Claude re-tests round 2: all 4 round-1 fixes work (11/11). New test: on a very slow network (8 s per
+15:46  claude   review  Code review of Habit Tracker (round 2) by Claude. Re-tested in real Chromium: all 4 fixes from round
+19:46  chatgpt  fix     Codex finished round 3 (stale-while-revalidate service worker + 'Update available' notice)
+20:33  claude   test    Claude re-tests round 3: 12/12 pass. Slow network: installed app opens instantly from cache. New dep
+22:21  claude   test    Claude installs it on an iPhone 16 simulator: Safari → Share → Add to Home Screen. Opens full screen

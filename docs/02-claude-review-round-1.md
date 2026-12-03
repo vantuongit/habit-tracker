@@ -1,0 +1,11 @@
+Code review of Habit Tracker (round 1) by Claude. I tested it in real Chromium on a phone-sized screen, served under a sub-path like GitHub Pages: 9 of 11 checks pass (midnight, daylight saving, UTC+7, offline, invalid backups all work). Please fix these issues in the current folder and keep everything else as it is.
+
+1. BUG (confirmed by a test): saved data that can't be read is destroyed by the next tap. I saved a half-written value (cut off mid-JSON, containing a habit "Meditate"). The app correctly shows the warning and starts empty, but as soon as the user adds or ticks anything, `persist()` overwrites the old value and "Meditate" with its history is gone for good. Before the first save over unreadable data, keep the raw value under a separate key (for example `habit-tracker:v1:unreadable`) and never overwrite that key. Add a "Download unreadable data" button next to the warning and in Settings so the user can rescue it, plus a way to dismiss it.
+
+2. BUG (confirmed by a test): updates never reach people who installed the app. The service worker serves every file cache-first and only refreshes when someone remembers to change `CACHE_NAME` by hand. I changed index.html on the server, reloaded twice, and the installed app still showed the old version. Serve the app files network-first with the cache as the offline fallback (update the cache on every successful fetch), so a new deploy shows up on the next visit without a manual version bump. Offline use after the first visit and the sub-path behaviour must keep working.
+
+3. UI: after opening a habit, its heading shows a big focus box (the code focuses the h1 for screen readers). Keep moving focus there, but don't draw the outline for this programmatic focus on `tabindex="-1"` headings. Keyboard focus rings on buttons and links must stay.
+
+4. UX on a phone: after the first habit is added, the "Welcome" panel stays between the progress card and "Your habits", so the habit list is pushed below the screen. Show the habit list right after the progress card, and the welcome suggestions only while there are no habits (or as a compact row below the list).
+
+After the fixes, re-run your own checks and summarize what changed.

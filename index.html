@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en" data-theme="system">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="A private, offline habit tracker for your daily routines.">
+  <meta name="theme-color" content="#f8f7fb">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" type="image/png" href="./icons/icon-192.png">
+  <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./app.js" defer></script>
+  <title>Habit Tracker</title>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="app-frame">
+    <aside class="sidebar">
+      <a class="brand" href="#today" aria-label="Habit Tracker home">
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5.5 12.5 10 17l8.5-9M16 4.5v4m-2-2h4"/></svg></span>
+        <span>Habit<span class="brand-accent">Tracker</span></span>
+      </a>
+      <nav class="nav" aria-label="Main navigation">
+        <a href="#today" data-nav="today"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3.5" y="5.5" width="17" height="15" rx="2"/><path d="M7.5 3.5v4m9-4v4m-13 3h17m-13 5h2m3 0h2"/></svg>Today</a>
+        <a href="#settings" data-nav="settings"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 4v7m0 4v5m7-16v3m0 4v9m7-16v10m0 4v2M2.5 11h5m2-4h5m2 7h5"/></svg>Settings</a>
+      </nav>
+      <p class="device-note"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="6" y="10" width="12" height="10" rx="2"/><path d="M8.5 10V7a3.5 3.5 0 0 1 7 0v3"/></svg>Stored on this device</p>
+    </aside>
+    <main id="main" class="main" tabindex="-1"></main>
+  </div>
+  <div id="notice" class="notice" role="status" aria-live="polite"></div>
+  <div id="update-notice" class="notice update-notice" hidden>
+    <span role="status">Update available</span> —
+    <button class="button" type="button">Reload</button>
+  </div>
+  <div id="celebration" class="celebration" aria-hidden="true"></div>
+  <dialog id="dialog" aria-labelledby="dialog-title"></dialog>
+  <noscript><p class="no-script">Habit Tracker needs JavaScript to save and display your habits.</p></noscript>
+</body>
+</html>
