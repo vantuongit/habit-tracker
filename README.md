@@ -43,6 +43,6 @@ The `kit/` folder turns this build into a recipe you can reuse:
 - [docs/02-claude-review-round-1.md](docs/02-claude-review-round-1.md) and [docs/03-claude-review-round-2.md](docs/03-claude-review-round-2.md): Claude's bug reports, sent back to ChatGPT.
 - [docs/build-timeline.txt](docs/build-timeline.txt): the timestamped build log.
 
-[Watch it being built on Shipped Tonight](https://www.youtube.com/@shippedtonight)
+[Watch it being built](https://youtu.be/re89rrbyfVE)
 
 Built on camera for Shipped Tonight: ChatGPT (Codex) wrote every line, Claude only reviewed and tested it.
